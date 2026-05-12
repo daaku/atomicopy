@@ -1,4 +1,12 @@
-// Package atomicopy
+// Package atomicopy is handy patterns for wrapping a mostly-read use of
+// atomic.Pointer. You might consider copying the code rather than importing it
+// as a libary.
+//
+// The handy-but-subtle thing this libary provides is the deepcopy aspect.
+// The Copy and Mutate functions use a simple deepcopy library, which as is
+// typical in Go has limitations. As long as you stick to simple data structures
+// this will work as expected. The expectation typically is that you're using
+// serializable data structures wrapped in the atomic.Pointer.
 package atomicopy
 
 import (
